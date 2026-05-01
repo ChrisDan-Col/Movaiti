@@ -84,14 +84,17 @@ Contenido de `Movaiti_models.tar.gz`:
 
 > Los videos `project_video.mp4` (25 MB) y `solidWhiteRight.mp4` (2.6 MB) ya vienen con el repo, así que el sistema funciona sin descargar el tarball — pero los `.engine` sí son obligatorios.
 
-Desde la **raíz del repo** (`Movaiti/`), descarga y descomprime en una sola línea:
+Desde la **raíz del repo** (`Movaiti/`), descarga y descomprime directamente dentro del backend:
 
 ```bash
 curl -L -o /tmp/Movaiti_models.tar.gz \
   https://github.com/ChrisDan-Col/Movaiti/releases/download/v1.0.0/Movaiti_models.tar.gz
-tar -xzvf /tmp/Movaiti_models.tar.gz
+tar -xzvf /tmp/Movaiti_models.tar.gz \
+    -C Jetson_bus_monitoring_backend_integrated --strip-components=1
 rm /tmp/Movaiti_models.tar.gz
 ```
+
+> El tar interno tiene la forma `Movaiti_models/{models,samples}/...`. La flag `--strip-components=1` descarta ese prefijo y `-C Jetson_bus_monitoring_backend_integrated` extrae el resto directamente sobre `models/` y `samples/` del backend, sin pasos manuales de `mv`/`cp`.
 
 Verifica que los archivos quedaron en su sitio:
 
