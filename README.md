@@ -61,7 +61,7 @@ Si falta alguno reinstálalo desde el SDK Manager o con `sudo apt-get install nv
 ### 2. Clonar el repositorio
 
 ```bash
-git clone https://github.com/<usuario>/Movaiti.git
+git clone https://github.com/ChrisDan-Col/Movaiti.git
 cd Movaiti/Jetson_bus_monitoring_backend_integrated
 ```
 
