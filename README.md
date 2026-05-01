@@ -22,8 +22,9 @@ El sistema:
 - [Instalación rápida (nueva Jetson)](#instalación-rápida-nueva-jetson)
   - [1. Prerrequisitos del sistema](#1-prerrequisitos-del-sistema)
   - [2. Clonar el repositorio](#2-clonar-el-repositorio)
-  - [3. Ejecutar el instalador](#3-ejecutar-el-instalador)
-  - [4. Verificar y ejecutar](#4-verificar-y-ejecutar)
+  - [3. Descargar los modelos TensorRT](#3-descargar-los-modelos-tensorrt)
+  - [4. Ejecutar el instalador](#4-ejecutar-el-instalador)
+  - [5. Verificar y ejecutar](#5-verificar-y-ejecutar)
 - [¿Qué hace el instalador?](#qué-hace-el-instalador)
 - [Replicar en otras Jetson (5.x / 6.x)](#replicar-en-otras-jetson-5x--6x)
 - [Hardware requerido](#hardware-requerido)
@@ -61,11 +62,57 @@ Si falta alguno reinstálalo desde el SDK Manager o con `sudo apt-get install nv
 ### 2. Clonar el repositorio
 
 ```bash
-git clone https://github.com/<usuario>/Movaiti.git
-cd Movaiti/Jetson_bus_monitoring_backend_integrated
+git clone https://github.com/ChrisDan-Col/Movaiti.git
+cd Movaiti
 ```
 
-### 3. Ejecutar el instalador
+### 3. Descargar los modelos TensorRT
+
+Los engines `.engine` y sus plugins nativos `libmyplugins.so` **no están en el repo** (los `.engine` son específicos del hardware y muy pesados). Se distribuyen — junto con tres videos de muestra adicionales — como adjunto del [Release v1.0.0](https://github.com/ChrisDan-Col/Movaiti/releases/tag/v1.0.0).
+
+Contenido de `Movaiti_models.tar.gz`:
+
+| Archivo | Tamaño | Para qué |
+|---|---|---|
+| `models/road/build_320/tiny_320.engine` | 14 MB | Engine TRT del road monitoring |
+| `models/road/build_320/libmyplugins.so` | <1 MB | Plugin nativo del road |
+| `models/driver_monitoring/build_driver_monitoring_tiny_320/driver_monitoring_tiny_320_best.engine` | 14 MB | Engine TRT del driver monitoring |
+| `models/driver_monitoring/build_driver_monitoring_tiny_320/libmyplugins.so` | <1 MB | Plugin nativo del driver |
+| `samples/videos/project_video_2.mp4` | 102 MB | Video de prueba extra (carretera) |
+| `samples/videos/project_video_3.mp4` | 90 MB | Video de prueba extra (carretera) |
+| `samples/videos/road_video_2.mp4` | 50 MB | Video de prueba extra (carretera) |
+
+> Los videos `project_video.mp4` (25 MB) y `solidWhiteRight.mp4` (2.6 MB) ya vienen con el repo, así que el sistema funciona sin descargar el tarball — pero los `.engine` sí son obligatorios.
+
+Desde la **raíz del repo** (`Movaiti/`), descarga y descomprime en una sola línea:
+
+```bash
+curl -L -o /tmp/Movaiti_models.tar.gz \
+  https://github.com/ChrisDan-Col/Movaiti/releases/download/v1.0.0/Movaiti_models.tar.gz
+tar -xzvf /tmp/Movaiti_models.tar.gz
+rm /tmp/Movaiti_models.tar.gz
+```
+
+Verifica que los archivos quedaron en su sitio:
+
+```bash
+# Engines + plugins (obligatorios)
+ls -lh Jetson_bus_monitoring_backend_integrated/models/road/build_320/tiny_320.engine \
+       Jetson_bus_monitoring_backend_integrated/models/road/build_320/libmyplugins.so \
+       Jetson_bus_monitoring_backend_integrated/models/driver_monitoring/build_driver_monitoring_tiny_320/driver_monitoring_tiny_320_best.engine \
+       Jetson_bus_monitoring_backend_integrated/models/driver_monitoring/build_driver_monitoring_tiny_320/libmyplugins.so
+
+# Videos de muestra extras
+ls -lh Jetson_bus_monitoring_backend_integrated/samples/videos/*.mp4
+```
+
+> **Nota**: los `.engine` están serializados para Jetson Nano con **JetPack 4.6.x + TensorRT 8.2.1.8** (compute capability 5.3). Si tu Jetson es otra versión (Xavier / Orin / JetPack 5.x+), tendrás que regenerar los engines tú mismo — ver [Re-entrenar y reconvertir los modelos](#re-entrenar-y-reconvertir-los-modelos).
+
+```bash
+cd Jetson_bus_monitoring_backend_integrated
+```
+
+### 4. Ejecutar el instalador
 
 Hay **dos modos** (elige uno):
 
@@ -110,7 +157,7 @@ Al terminar deberías ver:
 [setup] ================================================================
 ```
 
-### 4. Verificar y ejecutar
+### 5. Verificar y ejecutar
 
 ```bash
 source install/activate-movaiti_venv.sh
@@ -122,7 +169,7 @@ python install/verify.py --load-engines
 python main.py --no-qr-validation --mode terminal
 ```
 
-Si `verify.py --load-engines` falla con `faltan ... .engine`, todavía no has puesto los `.engine` compilados en `models/`. Ver [Re-entrenar y reconvertir los modelos](#re-entrenar-y-reconvertir-los-modelos).
+Si `verify.py --load-engines` falla con `faltan ... .engine`, todavía no has descargado los engines del Release. Vuelve al [paso 3](#3-descargar-los-modelos-tensorrt). Si quieres regenerarlos tú mismo (Jetson distinta a Nano JetPack 4.6.x), ver [Re-entrenar y reconvertir los modelos](#re-entrenar-y-reconvertir-los-modelos).
 
 ---
 
