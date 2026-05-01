@@ -1,0 +1,28 @@
+name: movai_env
+channels:
+  - conda-forge
+dependencies:
+  # --- Dependencias Base de Conda ---
+  - python=3.6        # Requerido por JetPack 4.x y las dependencias de PyCUDA
+  - numpy=1.19.4      # Versión compatible con las librerías de IA y OpenCV
+  - pip
+  - sqlite            # Para la base de datos local
+  - sqlalchemy        # ORM para interactuar con la base de datos
+  - psutil            # Para obtener métricas del sistema (telemetría)
+  - requests          # Para la comunicación con la API de la nube
+
+  # --- Dependencias que se instalan con PIP ---
+  - pip:
+    # --- Librerías de Visión por Computador e IA ---
+    - opencv-python==4.5.5.64 # Versión estable compatible
+    - pyzbar            # Para la decodificación de códigos QR
+    - pycuda==2020.1    # ¡IMPORTANTE! Solo para Jetson. Comentar en PC.
+    - tensorrt==8.2.1.8   # Ajustar a la versión de tu JetPack. Esto se instala manualmente.
+    
+    # --- Librerías del Backend y Lógica de Negocio ---
+    #- Jetson.GPIO       # ¡IMPORTANTE! Solo para Jetson. Comentar en PC.
+    - greenlet
+    
+    # --- Otras utilidades ---
+    - setuptools==59.6.0
+    - wheel

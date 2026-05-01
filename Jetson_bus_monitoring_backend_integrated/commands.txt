@@ -1,0 +1,49 @@
+bus_monitoring_system/
+├── README.md
+├── main.py                     # <-- Punto de entrada UNIFICADO y orquestador principal
+├── config.py                   # <-- Archivo de configuración UNIFICADO
+├── environment.yml             # <-- Dependencias UNIFICADAS
+├── edge_data.db                # <-- Base de datos local SQLite
+│
+├── app/
+│   ├── __init__.py
+│   ├── alerts/
+│   │   └── local_alerts.py     # Lógica para alertas de hardware (LED, zumbador)
+│   ├── config/
+│   │   └── edge_database.py    # Configuración de la conexión a la BD
+│   ├── data_ingestion/
+│   │   ├── qr_scanner.py
+│   │   └── video_capture.py
+│   ├── identification/
+│   │   └── driver_identity.py  # Lógica de negocio para sesiones de conductor
+│   ├── inference/
+│   │   └── trt_model.py        # Clase para inferencia con TensorRT
+│   ├── local_db/
+│   │   └── crud_edge.py        # Funciones para interactuar con la BD local (CRUD)
+│   ├── models/
+│   │   └── edge_database_models.py # Modelos de tablas de la BD (SQLAlchemy)
+│   ├── monitoring/
+│   │   ├── __init__.py
+│   │   ├── device_telemetry.py # Lógica para métricas del sistema (CPU, RAM)
+│   │   ├── driver_monitoring.py# Lógica para monitoreo de conductor (IA)
+│   │   └── road_monitoring.py  # Lógica para monitoreo de carretera (IA)
+│   ├── sync/
+│   │   └── cloud_sync.py       # Lógica para sincronización con la nube
+│   └── utils/
+│       ├── __init__.py
+│       ├── drawing.py          # Utilidad para dibujar en frames
+│       ├── logger.py           # Logger seguro para hilos
+│       └── recorder.py         # Grabador de video inteligente para alertas
+│
+├── models/                     # Directorio para los modelos .engine y .so
+│   ├── road/
+│   └── driver_monitoring/
+│
+└── recordings/                 # Directorio de salida para clips de video
+│
+└── scripts/                  # <--- AQUÍ VAN LOS SCRIPTS
+    ├── __init__.py
+    ├── initial_data_setup.py
+    ├── test_connection.py
+    ├── test_driver2.py
+    └── (y todos los demás scripts de prueba...)
