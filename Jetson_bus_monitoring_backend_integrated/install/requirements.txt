@@ -1,0 +1,32 @@
+# Pip dependencies for the Movaiti backend.
+#
+# Versions pinned to those verified on JetPack 4.6.6 / Python 3.6 / CUDA 10.2.
+# Does NOT include tensorrt or opencv-python: both are installed system-wide
+# by JetPack and exposed to the env (via --system-site-packages for venv,
+# or via PYTHONPATH for conda -- both handled by setup.sh).
+
+# --- Core ---
+numpy==1.19.5
+SQLAlchemy==1.4.54
+requests==2.27.1
+psutil==7.0.0
+greenlet==2.0.2
+
+# --- I/O and QR ---
+pyzbar==0.1.9
+
+# --- GPU ---
+# pycuda 2020.1 is the last version compatible with CUDA 10.2 + Python 3.6.
+# It compiles against the system CUDA headers/libs; setup.sh exports
+# CPATH/LIBRARY_PATH before installing it.
+pycuda==2020.1
+
+# --- pycuda dependencies ---
+Mako==1.1.6
+pytools==2022.1.12
+appdirs==1.4.4
+six==1.17.0
+
+# --- Python 3.6 compatibility shims ---
+typing_extensions==4.1.1
+dataclasses==0.8

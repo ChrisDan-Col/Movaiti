@@ -1,0 +1,39 @@
+# Entorno conda para el backend Movaiti en Jetson Nano (JetPack 4.6.6).
+#
+# Notas:
+# - Python 3.6 es OBLIGATORIO porque las bindings de TensorRT que instala
+#   JetPack están compiladas para CPython 3.6 (cp36m).
+# - tensorrt y opencv NO se instalan vía conda/pip: se exponen vía
+#   PYTHONPATH=/usr/lib/python3.6/dist-packages, configurado por setup.sh.
+# - pycuda 2020.1 se compila contra CUDA 10.2 del sistema (no se instala
+#   con conda porque conda-forge no provee aarch64 + CUDA 10.2).
+
+name: movaiti_env
+channels:
+  - conda-forge
+dependencies:
+  - python=3.6
+  - pip=21.3.1
+  - sqlite
+
+  - pip:
+      # Núcleo
+      - numpy==1.19.5
+      - SQLAlchemy==1.4.54
+      - requests==2.27.1
+      - psutil==7.0.0
+      - greenlet==2.0.2
+
+      # QR
+      - pyzbar==0.1.9
+
+      # GPU
+      - pycuda==2020.1
+      - Mako==1.1.6
+      - pytools==2022.1.12
+      - appdirs==1.4.4
+      - six==1.17.0
+
+      # Compatibilidad Python 3.6
+      - typing_extensions==4.1.1
+      - dataclasses==0.8
