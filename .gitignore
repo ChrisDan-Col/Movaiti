@@ -1,0 +1,67 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+.eggs/
+.venv/
+.venvs/
+venv/
+env/
+
+# --- Conda / pip caches ---
+.conda/
+.pip/
+
+# --- Editores / sistema ---
+.vscode/
+.idea/
+.DS_Store
+*.swp
+
+# --- Notebooks ---
+.ipynb_checkpoints/
+
+# --------------------------------------------------------------------
+# Movaiti — artefactos pesados que NO deben subirse al repo público
+# --------------------------------------------------------------------
+
+# Bases de datos locales (cada Jetson genera la suya)
+Jetson_bus_monitoring_backend_integrated/edge_data.db
+Jetson_bus_monitoring_backend_integrated/edge_data.db-journal
+*.sqlite
+*.sqlite3
+*.db-shm
+*.db-wal
+
+# Grabaciones generadas en runtime
+Jetson_bus_monitoring_backend_integrated/recordings/
+
+# Pesos de modelos (subirlos a Releases / DVC / S3, no al repo)
+*.pt
+*.wts
+*.engine
+*.onnx
+
+# Builds de tensorrtx (CMake genera artefactos pesados)
+tensorrtx/yolov7/build/
+tensorrtx/yolov7/build_*/
+tensorrtx/**/CMakeFiles/
+tensorrtx/**/CMakeCache.txt
+tensorrtx/**/Makefile
+tensorrtx/**/cmake_install.cmake
+
+# YOLOv7 outputs de entrenamiento
+yolov7/runs/
+yolov7/wandb/
+
+# Videos pesados de muestra (>50 MB) — distribuidos vía GitHub Release
+# Los videos pequeños (project_video.mp4 25 MB y solidWhiteRight.mp4 2.6 MB)
+# SÍ se versionan: sirven para validar la instalación end-to-end.
+Jetson_bus_monitoring_backend_integrated/samples/videos/project_video_2.mp4
+Jetson_bus_monitoring_backend_integrated/samples/videos/project_video_3.mp4
+Jetson_bus_monitoring_backend_integrated/samples/videos/road_video_2.mp4
+
+# Logs locales
+*.log
